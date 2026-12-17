@@ -43,8 +43,10 @@ _Float16 compute_loss (void* arg1, void* arg2, _Float16 out_val) {
 int EPOCHS;
 
 int main () {
-    printf("enter how mny hidden layers you want (x >= 0): ");
+    while(1) {
+    printf("enter how mny hidden layers you want (x >= 0 || -1 closes): ");
     scanf("%d", &HIDDEN_LAYERS);
+    if(HIDDEN_LAYERS == -1) return 0;
     if(HIDDEN_LAYERS != 0)
         printf("enter for each layer the neuron count.\n");
     else 
@@ -179,5 +181,6 @@ int main () {
         }
         printf("\033[0;0m");
         printf(" <> confidence %f\n", (float)trained_nc.activ[HIDDEN_LAYERS + 1][res_idx]);
+    }
     }
 }

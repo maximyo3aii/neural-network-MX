@@ -45,13 +45,6 @@ typedef struct {
     int debug_mode;
 } nn_extras;
 
-typedef struct {
-    neurons_components nc;
-    nn_structure ns;
-    neurons_modifiers nm;
-    nn_extras ex;
-} nn_base;
-
 int DEBUG_MODE = 1;
 
 int RUN_TIME_ERROR = 0;

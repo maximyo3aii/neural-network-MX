@@ -8,10 +8,6 @@
 int HIDDEN_LAYERS;
 
 _Float16 hidden_act (void* arg1, void* arg2, _Float16 sum_val) {
-    neurons_components* nc = arg1;
-    int16_t* args = arg2;
-    int sum_layer = args[0]; 
-    int neuron_idx = args[1];
     float act_res = tanhf((float)sum_val);
     return (_Float16)act_res;
 }
@@ -71,15 +67,14 @@ int main () {
         .hidden_layers_size = HIDDEN_LAYERS, .layer_structure = hidden_size,
         .bias_interval = para_int, .weight_interval = para_int, .number_cap = max_val,
         .precision = 100, .smart_training = 1, .learning_rate_mod = LEARNING_RATE_MOD,
-        .thread_no = 1};
+        .thread_no = 4};
     
     neurons_modifiers nm = {.hidden_activ = hidden_act, .output_activ = output_act, .loss_function = compute_loss};
-    
-    neurons_components trained_nc;
-
     srand(time(NULL));
     set_param(&nc,&ns);
     init_param(&nc,ns);
+
+    neurons_components trained_nc;
     _Float16 inp_arr [INPUT_SIZE];
     float loss = 1000.0f;
     for(int epoch = 0; epoch < EPOCHS; epoch++) {
